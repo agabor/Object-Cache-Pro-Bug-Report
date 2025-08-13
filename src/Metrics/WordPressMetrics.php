@@ -39,7 +39,7 @@ class WordPressMetrics
      *
      * @var float
      */
-    public $hitRatio;
+    public $hitRatio = 0; // Setting a default value here resolves the issue.
 
     /**
      * The in-memory cache's size in bytes.
@@ -163,6 +163,10 @@ class WordPressMetrics
      *
      * @param  array<string, mixed>  $metrics
      * @return self
+     *
+     * Object is created by src/Metrics/Measurement.php using this function.
+     * This function might leave some properties uninitialized.
+     *
      */
     public static function fromArray($metrics)
     {
@@ -185,7 +189,7 @@ class WordPressMetrics
         return [
             'hits' => $this->hits,
             'misses' => $this->misses,
-            'hit-ratio' => number_format($this->hitRatio, 1),
+            'hit-ratio' => number_format($this->hitRatio, 1), //Error: number_format(): Argument #1 ($num) must be of type int|float, null given
             'bytes' => $this->bytes,
             'prefetches' => $this->prefetches,
             'store-reads' => $this->storeReads,
